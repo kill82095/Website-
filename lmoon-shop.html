@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMOON - Luxury Accessories | Watches, Rings & Chains</title>
+    <meta name="description" content="Discover exquisite luxury accessories at LMOON. Premium watches, elegant rings, and sophisticated chains for discerning individuals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --gold: #d4af37;
+            --gold-light: #f5e6b3;
+            --gold-dark: #b8962a;
+            --gray: #1a1a1a;
+            --gray-light: #2a2a2a;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--black);
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 70vh;
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+        }
+
+        /* Gender Filter */
+        .gender-filter {
+            text-align: center;
+            padding: 2rem 5%;
+            background-color: var(--gray);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            padding: 1rem 3rem;
+            background-color: var(--black);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, var(--gray), var(--black));
+            border: 1px solid var(--gold);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-light);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold-dark);
+            position: relative;
+        }
+
+        .product-image::after {
+            content: '👑';
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .product-card .gender-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background-color: var(--gold);
+            color: var(--black);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .product-card p {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .buy-btn {
+            padding: 0.8rem 2rem;
+            background-color: var(--gold);
+            color: var(--black);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--gold-light);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            border-top: 2px solid var(--gold);
+            text-align: center;
+            padding: 3rem 5%;
+            color: var(--gold-light);
+        }
+
+        footer p {
+            letter-spacing: 2px;
+        }
+
+        /* Hidden class for filtering */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">LMOON</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#watches">Watches</a></li>
+                <li><a href="#rings">Rings</a></li>
+                <li><a href="#chains">Chains</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>LMOON</h1>
+            <p>Luxury Accessories for the Distinguished</p>
+        </div>
+    </section>
+
+    <!-- Gender Filter -->
+    <div class="gender-filter">
+        <h3 style="color: var(--gold); letter-spacing: 3px; text-transform: uppercase;">Select Category</h3>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('men')">Men</button>
+            <button class="filter-btn" onclick="filterProducts('women')">Women</button>
+        </div>
+    </div>
+
+    <!-- Watches Section -->
+    <section id="watches">
+        <h2>Watches</h2>
+        <div class="product-grid">
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>Royal Chronograph</h3>
+                <p>Swiss movement, 18K gold case</p>
+                <div class="price">$12,500</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>Executive Timepiece</h3>
+                <p>Automatic movement, sapphire crystal</p>
+                <div class="price">$9,800</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Diamond Elegance</h3>
+                <p>Mother of pearl dial, diamond bezel</p>
+                <div class="price">$15,200</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Golden Petite</h3>
+                <p>18K gold bracelet, Swiss quartz</p>
+                <div class="price">$8,900</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rings Section -->
+    <section id="rings">
+        <h2>Rings</h2>
+        <div class="product-grid">
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>Emperor's Signet</h3>
+                <p>22K gold, hand-engraved</p>
+                <div class="price">$4,500</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>Knight's Band</h3>
+                <p>Black gold with diamond accents</p>
+                <div class="price">$6,200</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Royal Solitaire</h3>
+                <p>3-carat diamond, platinum setting</p>
+                <div class="price">$18,500</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Empress Crown</h3>
+                <p>Gold band with emerald stones</p>
+                <div class="price">$7,800</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chains Section -->
+    <section id="chains">
+        <h2>Chains</h2>
+        <div class="product-grid">
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>King's Cuban Link</h3>
+                <p>18K gold, 10mm width, 24 inches</p>
+                <div class="price">$8,900</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="men">
+                <div class="product-image"></div>
+                <span class="gender-tag">MEN</span>
+                <h3>Sovereign Rope</h3>
+                <p>White gold, diamond-cut design</p>
+                <div class="price">$6,500</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Princess Pendant</h3>
+                <p>Delicate gold chain with diamond pendant</p>
+                <div class="price">$5,200</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="product-card" data-gender="women">
+                <div class="product-image"></div>
+                <span class="gender-tag">WOMEN</span>
+                <h3>Duchess Layered</h3>
+                <p>Multi-strand gold necklace</p>
+                <div class="price">$4,800</div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LMOON - Luxury Accessories. All Rights Reserved.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Crafted with Excellence</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Filter products by gender
+        function filterProducts(gender) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter products
+            products.forEach(product => {
+                if (gender === 'all') {
+                    product.classList.remove('hidden');
+                } else {
+                    if (product.getAttribute('data-gender') === gender) {
+                        product.classList.remove('hidden');
+                    } else {
+                        product.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Add to cart functionality (basic alert)
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const price = this.parentElement.querySelector('.price').textContent;
+                alert(`Added to cart:\n${productName}\n${price}`);
+            });
+        });
+
+        // Add hover animation on product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'var(--gold-light)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'var(--gold)';
+            });
+        });
+    </script>
+</body>
+</html>
